@@ -20,6 +20,7 @@ import {
 } from '@/lib/motion';
 import { ManifestoItems } from './ManifestoItems';
 import { PixelIcon } from './PixelIcon';
+import { AboutAndServices } from './AboutAndServices';
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
@@ -66,14 +67,19 @@ export default function ScrollStory() {
 
   const manifestoRef = useRef<HTMLElement>(null);
   const manifestoTrackRef = useRef<HTMLDivElement>(null);
+  const aboutRef = useRef<HTMLElement>(null);
+  const servicesRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
 
-  const [formSent, setFormSent] = useState<'whatsapp' | 'email' | null>(null);
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [formError, setFormError] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     service: '',
     message: '',
+    website: '',
   });
 
   const buildInquiryText = () =>
@@ -85,20 +91,37 @@ export default function ScrollStory() {
       `Project Details: ${formData.message}`,
     ].join('\n');
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+  const handleBackendSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormStatus('sending');
+    setFormError('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (!res.ok || !data.ok) {
+        setFormStatus('error');
+        setFormError(data.error || 'Could not send message. Please try WhatsApp.');
+        return;
+      }
+
+      setFormStatus('sent');
+      setFormData({ name: '', email: '', service: '', message: '', website: '' });
+    } catch {
+      setFormStatus('error');
+      setFormError('Network error. Please try WhatsApp or email directly.');
+    }
+  };
+
+  const handleWhatsAppOpen = () => {
     const phoneDigits = SITE_CONFIG.contact.phone.replace(/\D/g, '');
     const url = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(buildInquiryText())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    setFormSent('whatsapp');
-  };
-
-  const handleEmailSubmit = () => {
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
-    const subject = `Project Inquiry from ${formData.name}${formData.service ? ` — ${formData.service}` : ''}`;
-    const mailto = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildInquiryText())}`;
-    window.location.href = mailto;
-    setFormSent('email');
   };
 
   const scrollStateRef = useRef({
@@ -109,6 +132,8 @@ export default function ScrollStory() {
     storyHeight: 0,
     manifestoTop: 0,
     manifestoHeight: 0,
+    aboutTop: 0,
+    servicesTop: 0,
     contactTop: 0,
     H: 900,
     reducedMotion: false,
@@ -122,6 +147,8 @@ export default function ScrollStory() {
     if (target === 'top') dest = 0;
     else if (target === 'process') dest = st.storyTop + storyScroll * 0.2;
     else if (target === 'product') dest = st.storyTop + storyScroll * 0.74;
+    else if (target === 'about') dest = st.aboutTop;
+    else if (target === 'services') dest = st.servicesTop;
     else if (target === 'manifesto') dest = st.manifestoTop;
     else if (target === 'contact') dest = st.contactTop;
 
@@ -200,6 +227,8 @@ export default function ScrollStory() {
       st.storyHeight = storyRef.current?.offsetHeight ?? 0;
       st.manifestoTop = manifestoRef.current?.offsetTop ?? 0;
       st.manifestoHeight = manifestoRef.current?.offsetHeight ?? 0;
+      st.aboutTop = aboutRef.current?.offsetTop ?? 0;
+      st.servicesTop = servicesRef.current?.offsetTop ?? 0;
       st.contactTop = contactRef.current?.offsetTop ?? 0;
       trackWidth = manifestoTrackRef.current?.scrollWidth ?? 0;
 
@@ -671,14 +700,15 @@ export default function ScrollStory() {
         }
       }
 
-      const inDark = p > 0.985 || sy >= st.manifestoTop - metrics.H * 0.1;
+      const inDark = p > 0.985 || sy >= st.aboutTop - metrics.H * 0.1;
       body.classList.toggle('dark-nav', inDark);
 
       let activeIdx = 0;
       if (sy >= st.contactTop - metrics.H * 0.35) activeIdx = 5;
-      else if (sy >= st.manifestoTop - metrics.H * 0.25) activeIdx = 4;
-      else if (p >= 0.62) activeIdx = 3;
-      else if (p >= 0.08) activeIdx = 2;
+      else if (sy >= st.manifestoTop - metrics.H * 0.35) activeIdx = 4;
+      else if (sy >= st.servicesTop - metrics.H * 0.35) activeIdx = 3;
+      else if (sy >= st.aboutTop - metrics.H * 0.35) activeIdx = 2;
+      else if (p >= 0.08) activeIdx = 1;
       navLinksRef.current.forEach((lnk, idx) => {
         lnk?.classList.toggle('is-current', idx === activeIdx);
       });
@@ -757,19 +787,70 @@ export default function ScrollStory() {
           ))}
         </div>
 
-        <a
-          ref={navCtaRef}
-          href={SITE_CONFIG.nav.cta.href}
-          className="tw-nav-cta"
-          onClick={e => {
-            e.preventDefault();
-            handleJump(SITE_CONFIG.nav.cta.jump);
-          }}
-        >
-          <span>{SITE_CONFIG.nav.cta.label}</span>
-          <ArrowIcon className="block shrink-0 [height:max(14px,calc(var(--n)*16))] [width:max(14px,calc(var(--n)*16))]" />
-        </a>
+        <div className="flex items-center gap-2.5">
+          <a
+            ref={navCtaRef}
+            href={SITE_CONFIG.nav.cta.href}
+            className="tw-nav-cta"
+            onClick={e => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              handleJump(SITE_CONFIG.nav.cta.jump);
+            }}
+          >
+            <span>{SITE_CONFIG.nav.cta.label}</span>
+            <ArrowIcon className="block shrink-0 [height:max(14px,calc(var(--n)*16))] [width:max(14px,calc(var(--n)*16))]" />
+          </a>
+
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(v => !v)}
+            className="tw-nav-burger inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-current/20 bg-white/70 text-[#1F2430] backdrop-blur-md transition dark:bg-black/40 [.dark-nav_&]:border-white/20 [.dark-nav_&]:bg-[#12141B]/80 [.dark-nav_&]:text-white"
+          >
+            <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+              {mobileMenuOpen ? (
+                <path
+                  d="M5 5l10 10M15 5L5 15"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 6h14M3 10h14M3 14h14"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen ? (
+        <div className="fixed inset-x-4 top-[72px] z-40 rounded-2xl border border-black/10 bg-[#F1ECEA]/95 p-4 shadow-2xl backdrop-blur-xl md:hidden [.dark-nav_&]:border-white/15 [.dark-nav_&]:bg-[#12141B]/95 [.dark-nav_&]:text-white">
+          <div className="flex flex-col gap-1">
+            {SITE_CONFIG.nav.links.map(item => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={e => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  handleJump(item.jump);
+                }}
+                className="rounded-xl px-4 py-3 text-base font-medium text-[#1F2430] transition hover:bg-black/5 [.dark-nav_&]:text-white [.dark-nav_&]:hover:bg-white/10"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {/* 2. Story Section */}
       <section id="story" ref={storyRef}>
@@ -1018,7 +1099,17 @@ export default function ScrollStory() {
         </div>
       </section>
 
-      {/* 3. Manifesto Section */}
+      {/* 3. About Story & Services */}
+      <AboutAndServices
+        aboutRef={aboutRef}
+        servicesRef={servicesRef}
+        onSelectService={svc => {
+          setFormData(prev => ({ ...prev, service: svc }));
+          handleJump('contact');
+        }}
+      />
+
+      {/* 4. Manifesto Section */}
       <section id="manifesto" ref={manifestoRef} aria-label={`${SITE_CONFIG.brand.name} manifesto`}>
         <div className="manifesto-stage">
           <div ref={manifestoTrackRef} className="manifesto-track">
@@ -1027,7 +1118,7 @@ export default function ScrollStory() {
         </div>
       </section>
 
-      {/* 4. Agency Overview, Leadership, Services & Contact */}
+      {/* 5. Agency Overview, Services & Contact */}
       <section
         id="contact"
         ref={contactRef}
@@ -1115,12 +1206,22 @@ export default function ScrollStory() {
               {/* Contact Form */}
               <form
                 className="grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 md:grid-cols-2 md:p-8"
-                onSubmit={handleWhatsAppSubmit}
+                onSubmit={handleBackendSubmit}
               >
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={e => setFormData(prev => ({ ...prev, website: e.target.value }))}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="md:col-span-2">
                   <h3 className="text-lg font-medium text-white">Start a Project</h3>
                   <p className="mt-1 text-sm text-[#8C8F9A]">
-                    Send directly via WhatsApp ({SITE_CONFIG.contact.phone}) or Email ({SITE_CONFIG.contact.email}).
+                    We typically respond within 24 hours.
                   </p>
                 </div>
                 <input
@@ -1161,53 +1262,40 @@ export default function ScrollStory() {
                   placeholder="Tell us about your project, goals, and timeline..."
                   className="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-[#6E7180] focus:border-[#DDAD95] focus:outline-none md:col-span-2"
                 />
+
+                {formStatus === 'error' && formError ? (
+                  <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-200 md:col-span-2">
+                    {formError}
+                  </p>
+                ) : null}
+
+                {formStatus === 'sent' ? (
+                  <p className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200 md:col-span-2">
+                    Message sent to {SITE_CONFIG.contact.email}. Thank you — we&apos;ll reply within 24 hours!
+                  </p>
+                ) : null}
+
                 <div className="flex flex-col gap-3 sm:flex-row md:col-span-2">
                   <button
                     type="submit"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-medium text-[#1F2430] transition hover:bg-[#EFCEBE]"
+                    disabled={formStatus === 'sending'}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-medium text-[#1F2430] transition hover:bg-[#EFCEBE] disabled:opacity-60"
                   >
                     <span>
-                      {formSent === 'whatsapp'
-                        ? 'Opened in WhatsApp — Thank You!'
-                        : 'Send via WhatsApp'}
+                      {formStatus === 'sending' ? 'Sending...' : 'Send Message'}
                     </span>
                     <ArrowIcon className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
-                    onClick={handleEmailSubmit}
+                    onClick={handleWhatsAppOpen}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-medium text-white transition hover:border-[#DDAD95] hover:bg-white/[0.12]"
                   >
-                    <span>
-                      {formSent === 'email'
-                        ? 'Opened Email Draft!'
-                        : 'Send via Email'}
-                    </span>
+                    <span>Chat on WhatsApp</span>
                     <ArrowIcon className="h-4 w-4" />
                   </button>
                 </div>
               </form>
-
-              {/* Leadership */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                {SITE_CONFIG.leadership.map(leader => (
-                  <div
-                    key={leader.name}
-                    className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#DDAD95]/15 text-xs font-semibold text-[#DDAD95]">
-                        {leader.initials}
-                      </span>
-                      <div>
-                        <div className="font-medium text-white">{leader.name}</div>
-                        <div className="text-xs text-[#8C8F9A]">{leader.role}</div>
-                      </div>
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-[#8C8F9A]">{leader.bio}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 

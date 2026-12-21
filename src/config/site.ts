@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-export type JumpTarget = 'top' | 'process' | 'product' | 'manifesto' | 'contact';
+export type JumpTarget = 'top' | 'process' | 'product' | 'about' | 'services' | 'manifesto' | 'contact';
 export type CropBox = readonly [number, number, number, number];
 export type SpriteKey = 'plane' | 'conch' | 'pearl' | 'capsule' | 'camera';
 
@@ -80,27 +80,180 @@ export const SITE_CONFIG = {
     websiteLabel: 'intajkhan.com.np',
     location: 'Kathmandu, Nepal',
     socials: [
-      { label: 'LinkedIn', short: 'in', href: '#contact' },
-      { label: 'Instagram', short: 'ig', href: '#contact' },
-      { label: 'Facebook', short: 'fb', href: '#contact' },
-      { label: 'YouTube', short: 'yt', href: '#contact' },
+      { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/company/pi-strategies' },
+      { label: 'Instagram', short: 'ig', href: 'https://www.instagram.com/pi.strategies/' },
     ],
   },
+
+  about: {
+    eyebrow: 'Our Story',
+    headline: 'Pi Strategies was founded with a simple belief — every brand deserves to be iconic.',
+    paragraphs: [
+      "We are a team of strategists, designers, marketers and creators who love solving problems and building brands that people remember. Since our founding, we've worked across entertainment, fitness, beauty, food & beverage, and events — partnering with ambitious brands to create meaning and measurable momentum.",
+      'Our name comes from π — the symbol of infinity. Because we believe the possibilities we create for your brand are truly limitless.',
+    ],
+    teamImage: '/assets/pistrategie/home-hero-team.png',
+    vision: {
+      title: 'Vision',
+      text: 'To be the most trusted branding and marketing partner for businesses worldwide.',
+    },
+    mission: {
+      title: 'Mission',
+      text: 'To create strategies, designs and experiences that drive growth and leave a lasting impact.',
+    },
+    values: [
+      {
+        num: '01',
+        title: 'Strategy First',
+        text: 'We start with insights and act with purpose. Every decision is grounded in research and real data.',
+      },
+      {
+        num: '02',
+        title: 'Creativity With Purpose',
+        text: "We don't create for the sake of it. Every idea serves a goal and every design tells a story.",
+      },
+      {
+        num: '03',
+        title: 'Transparency',
+        text: 'Honest communication and complete clarity with every client, at every stage of the process.',
+      },
+      {
+        num: '04',
+        title: 'Innovation',
+        text: 'We embrace change, explore new methods and create the future rather than follow the past.',
+      },
+      {
+        num: '05',
+        title: 'Results',
+        text: 'Impact that drives growth and real business success. We measure what matters.',
+      },
+    ],
+    signature: [
+      { num: '01', title: 'Strategy', text: 'Start with the why.' },
+      { num: '02', title: 'Creativity', text: 'Make the idea matter.' },
+      { num: '03', title: 'Execution', text: 'Bring every detail to life.' },
+      { num: '04', title: 'Growth', text: 'Keep moving forward.' },
+    ],
+    quote: {
+      text: 'π represents infinity — the possibilities we create for your brand are truly limitless.',
+      author: 'Intaj Khan, CEO & Co-Founder',
+      pillars: ['Infinite Creativity', 'Infinite Growth', 'Infinite Possibilities'],
+    },
+  },
+
+  serviceDetails: [
+    {
+      num: '01',
+      label: 'Digital Marketing',
+      title: 'The thinking that shapes the brand.',
+      description:
+        'We dig deep into your business, market and audience to uncover the insights that define your unique positioning. Every strategy we build is designed to give your brand a competitive edge and a clear direction.',
+      image: '/assets/pistrategie/service-strategy.png',
+      features: [
+        'Market Research & Competitive Analysis',
+        'Brand Positioning & Architecture',
+        'Audience Profiling & Segmentation',
+        'Brand Messaging Framework',
+        'Go-to-Market Strategy',
+      ],
+    },
+    {
+      num: '02',
+      label: 'Branding',
+      title: 'Identity that lives beyond the logo.',
+      description:
+        "From identity to experience, we craft brands that are memorable, meaningful and built to last. We don't just design logos — we build brand worlds that people connect with and trust.",
+      image: '/assets/pistrategie/service-branding.png',
+      features: [
+        'Logo Design & Visual Identity',
+        'Brand Guidelines & Style Guides',
+        'Packaging & Print Design',
+        'Brand Campaigns & Storytelling',
+        'Visual Storytelling & Motion',
+      ],
+    },
+    {
+      num: '03',
+      label: 'Performance Marketing',
+      title: 'Campaigns that convert attention into action.',
+      description:
+        'Integrated marketing campaigns that drive awareness, generate leads and grow your business. We combine creativity with performance to deliver marketing that not only looks good — it works.',
+      image: '/assets/pistrategie/service-performance.png',
+      features: [
+        'Social Media Marketing & Management',
+        'Performance Marketing (Meta, Google Ads)',
+        'Influencer Marketing & PR',
+        'Lead Generation Campaigns',
+        'Email Marketing & Automation',
+      ],
+    },
+    {
+      num: '04',
+      label: 'Content Creation & Production',
+      title: 'Powerful content that tells your story.',
+      description:
+        'Video production, photography, motion graphics and creative content that builds trust and connects with the right audience. We produce content that stops the scroll and starts conversations.',
+      image: '/assets/pistrategie/service-content-production.png',
+      features: [
+        'Video Production & Direction',
+        'Brand Photography',
+        'Motion Graphics & Animation',
+        'Social Media Content Calendars',
+        'Copywriting & Creative Direction',
+      ],
+    },
+    {
+      num: '05',
+      label: 'Website Development',
+      title: 'Websites and apps that work as hard as you do.',
+      description:
+        'Website design, UX/UI, app development and more. We build digital experiences that reflect your brand, convert visitors and provide seamless experiences across every touchpoint.',
+      image: '/assets/pistrategie/service-website-development.png',
+      features: [
+        'Website Design & Development',
+        'UX/UI Design & Prototyping',
+        'E-commerce Solutions',
+        'Landing Page Design',
+        'App Design & Development',
+      ],
+    },
+    {
+      num: '06',
+      label: 'Campaign Management',
+      title: 'Ideas carried from first move to full momentum.',
+      description:
+        'We bring strategy, creative and channel execution together so every campaign stays clear, connected and focused on the outcomes that matter.',
+      image: '/assets/pistrategie/service-campaign-management.png',
+      features: [
+        'Campaign Strategy & Planning',
+        'Creative Direction & Production',
+        'Channel Planning & Activation',
+        'Timeline & Partner Coordination',
+        'Performance Reporting & Optimisation',
+      ],
+    },
+  ],
 
   leadership: [
     {
       initials: 'IK',
       name: 'Intaj Khan',
       role: 'CEO & Co-Founder',
-      bio: 'Strategist, marketer and entrepreneur leading Pi Strategies to build category-defining brands.',
+      image: '/assets/pistrategie/intaj-khan.png',
+      bio: "Strategist, marketer and entrepreneur. Intaj leads Pi Strategies with a vision to build brands that don't just compete — they define their categories.",
       website: 'https://intajkhan.com.np',
+      linkedin: 'https://www.linkedin.com/in/intaj-khan',
+      instagram: 'https://www.instagram.com/iamintajkhan/',
     },
     {
       initials: 'PP',
       name: 'Prabhusha Parajuli',
-      role: 'Co-Founder',
-      bio: 'Creative force and brand architect bringing brands to life through design thinking and visual storytelling.',
+      role: 'CMO & Co-Founder',
+      image: '/assets/pistrategie/prabhusha-parajuli.png',
+      bio: 'Creative force and brand architect. Prabhusha brings brands to life through exceptional design thinking and visual storytelling.',
       website: null,
+      linkedin: 'https://www.linkedin.com/in/prabhushaparajuli/',
+      instagram: 'https://www.instagram.com/prabhss__',
     },
   ],
 
@@ -113,20 +266,19 @@ export const SITE_CONFIG = {
 
   services: [
     'Digital Marketing',
-    'Branding & Identity',
+    'Branding',
     'Performance Marketing',
-    'Content Creation',
-    'Content Production',
-    'Campaign Management',
+    'Content Creation & Production',
     'Website Development',
+    'Campaign Management',
   ],
 
   nav: {
     links: [
       { label: 'Home', href: '#top', jump: 'top' },
-      { label: 'About', href: '#story', jump: 'process' },
       { label: 'Work', href: '#story', jump: 'process' },
-      { label: 'Services', href: '#story', jump: 'product' },
+      { label: 'About', href: '#about', jump: 'about' },
+      { label: 'Services', href: '#services', jump: 'services' },
       { label: 'Manifesto', href: '#manifesto', jump: 'manifesto' },
       { label: 'Contact', href: '#contact', jump: 'contact' },
     ] satisfies NavItem[],
