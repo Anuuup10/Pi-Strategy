@@ -1180,19 +1180,6 @@ export default function ScrollStory() {
                 </div>
                 <div className="min-w-0">
                   <span className="block text-xs uppercase tracking-widest text-[#6E7180]">
-                    Website
-                  </span>
-                  <a
-                    href={SITE_CONFIG.contact.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="break-all text-base font-medium text-white hover:text-[#EFCEBE]"
-                  >
-                    {SITE_CONFIG.contact.websiteLabel}
-                  </a>
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-xs uppercase tracking-widest text-[#6E7180]">
                     Location
                   </span>
                   <span className="text-base font-medium text-white">
