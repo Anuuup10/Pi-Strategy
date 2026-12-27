@@ -148,7 +148,7 @@ export function AboutAndServices({
                   <img
                     src={leader.image}
                     alt={`${leader.name}, ${leader.role} of Pi Strategies`}
-                    className="h-28 w-28 shrink-0 rounded-2xl border border-white/10 object-cover sm:h-32 sm:w-32"
+                    className="h-28 w-28 shrink-0 rounded-2xl border border-white/10 object-cover object-top sm:h-32 sm:w-32"
                     loading="lazy"
                   />
                   <div className="min-w-0 space-y-2">

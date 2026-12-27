@@ -239,7 +239,7 @@ export const SITE_CONFIG = {
       initials: 'IK',
       name: 'Intaj Khan',
       role: 'CEO & Co-Founder',
-      image: '/assets/pistrategie/intaj-khan.png',
+      image: '/assets/pistrategie/intaj-khan.jpg',
       bio: "Strategist, marketer and entrepreneur. Intaj leads Pi Strategies with a vision to build brands that don't just compete — they define their categories.",
       website: 'https://intajkhan.com.np',
       linkedin: 'https://www.linkedin.com/in/intaj-khan',
