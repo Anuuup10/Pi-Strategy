@@ -53,7 +53,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const toEmail = process.env.CONTACT_TO_EMAIL || 'intaj3@gmail.com';
+    const toEmail = process.env.CONTACT_TO_EMAIL || 'pistrategies0@gmail.com';
     const subject = `New Project Inquiry from ${name} (${service})`;
     const textContent = [
       `New inquiry from Pi Strategies website`,
