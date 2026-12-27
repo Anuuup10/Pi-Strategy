@@ -275,6 +275,16 @@ export const SITE_CONFIG = {
       linkedin: null,
       instagram: 'https://www.instagram.com/ish.leen_/',
     },
+    {
+      initials: 'KK',
+      name: 'Krishna Karmacharya',
+      role: 'CFO',
+      image: '/assets/pistrategie/krishna-karmacharya.jpg',
+      bio: 'Leading financial strategy, budgeting, and sustainable agency growth across every engagement.',
+      website: null,
+      linkedin: null,
+      instagram: 'https://www.instagram.com/krishna_karmacharya_/',
+    },
   ],
 
   stats: [
