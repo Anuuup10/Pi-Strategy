@@ -253,7 +253,7 @@ export const SITE_CONFIG = {
       bio: 'Creative force and brand architect. Prabhusha brings brands to life through exceptional design thinking and visual storytelling.',
       website: null,
       linkedin: 'https://www.linkedin.com/in/prabhushaparajuli/',
-      instagram: 'https://www.instagram.com/prabhss__',
+      instagram: 'https://www.instagram.com/prabhss_/',
     },
     {
       initials: 'NM',
