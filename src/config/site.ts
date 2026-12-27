@@ -249,7 +249,7 @@ export const SITE_CONFIG = {
       initials: 'PP',
       name: 'Prabhusha Parajuli',
       role: 'CMO & Co-Founder',
-      image: '/assets/pistrategie/prabhusha-parajuli.png',
+      image: '/assets/pistrategie/prabhusha-parajuli.jpg',
       bio: 'Creative force and brand architect. Prabhusha brings brands to life through exceptional design thinking and visual storytelling.',
       website: null,
       linkedin: 'https://www.linkedin.com/in/prabhushaparajuli/',
