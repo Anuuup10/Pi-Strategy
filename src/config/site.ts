@@ -285,6 +285,16 @@ export const SITE_CONFIG = {
       linkedin: null,
       instagram: 'https://www.instagram.com/krishna_karmacharya_/',
     },
+    {
+      initials: 'RT',
+      name: 'Rishav Tamrakar',
+      role: 'COO',
+      image: '/assets/pistrategie/rishav-tamrakar.jpg',
+      bio: 'Orchestrating agency operations, client delivery, and seamless execution across teams.',
+      website: null,
+      linkedin: null,
+      instagram: 'https://www.instagram.com/m0m0_____0_0/',
+    },
   ],
 
   stats: [
