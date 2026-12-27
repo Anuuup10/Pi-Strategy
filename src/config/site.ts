@@ -255,6 +255,16 @@ export const SITE_CONFIG = {
       linkedin: 'https://www.linkedin.com/in/prabhushaparajuli/',
       instagram: 'https://www.instagram.com/prabhss__',
     },
+    {
+      initials: 'NM',
+      name: 'Neehal Mandal',
+      role: 'Procurement Head',
+      image: '/assets/pistrategie/neehal-mandal.webp',
+      bio: 'Driving vendor partnerships, production sourcing, and operational execution across campaigns.',
+      website: null,
+      linkedin: null,
+      instagram: 'https://www.instagram.com/_imneehaal_/',
+    },
   ],
 
   stats: [
