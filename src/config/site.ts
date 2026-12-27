@@ -265,6 +265,16 @@ export const SITE_CONFIG = {
       linkedin: null,
       instagram: 'https://www.instagram.com/_imneehaal_/',
     },
+    {
+      initials: 'IS',
+      name: 'Ishleen Singh',
+      role: 'Creative Head',
+      image: '/assets/pistrategie/ishleen-singh.jpg',
+      bio: 'Shaping visual direction, campaign aesthetics, and brand storytelling across every touchpoint.',
+      website: null,
+      linkedin: null,
+      instagram: 'https://www.instagram.com/ish.leen_/',
+    },
   ],
 
   stats: [
