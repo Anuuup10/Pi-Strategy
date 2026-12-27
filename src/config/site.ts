@@ -75,7 +75,7 @@ export const SITE_CONFIG = {
 
   contact: {
     email: 'pistrategies0@gmail.com',
-    phone: '+977-9803776816',
+    phone: '+977 981-0178896',
     website: 'https://intajkhan.com.np',
     websiteLabel: 'intajkhan.com.np',
     location: 'Kathmandu, Nepal',
